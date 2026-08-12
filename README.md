@@ -101,5 +101,5 @@ e um `server` extra redirecionando `www` → raiz e `http` → `https`.
 
 > Dica: a forma mais simples e sem manutenção é **Cloudflare Pages** servindo o `dist/`,
 > mantendo o VPS só para o que precisa de backend.
-```
-# arachnotechcode
+
+Passo a passo detalhado do deploy: veja [DEPLOY.md](DEPLOY.md).
