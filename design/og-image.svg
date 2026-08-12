@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#203320"/>
+  <rect x="0" y="0" width="1200" height="630" fill="url(#g)"/>
+  <defs>
+    <radialGradient id="g" cx="80%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#A8FB75" stop-opacity="0.12"/>
+      <stop offset="70%" stop-color="#A8FB75" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- circuito sutil -->
+  <g stroke="#A8FB75" stroke-opacity="0.12" stroke-width="2" fill="none">
+    <path d="M0 520 H180 V470 H420"/>
+    <path d="M60 120 H240 V210 H520"/>
+    <path d="M1200 300 H1000 V360 H820"/>
+  </g>
+
+  <!-- aranha -->
+  <g transform="translate(880,150) scale(2.1)" fill="none" stroke="#A8FB75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 6 L40 26" stroke-dasharray="2 5" opacity="0.7"/>
+    <path d="M34 30 L46 30 L50 38 L40 44 L30 38 Z"/>
+    <path d="M40 46 L58 56 L58 86 L40 98 L22 86 L22 56 Z"/>
+    <path d="M32 60 L8 48 L-8 56"/>
+    <path d="M31 72 L2 78 L-14 86"/>
+    <path d="M48 60 L72 48 L88 56"/>
+    <path d="M49 72 L78 78 L94 86"/>
+    <g fill="#A8FB75" stroke="none">
+      <circle cx="-8" cy="56" r="3"/><circle cx="-14" cy="86" r="3"/>
+      <circle cx="88" cy="56" r="3"/><circle cx="94" cy="86" r="3"/>
+    </g>
+  </g>
+
+  <!-- texto -->
+  <text x="80" y="250" font-family="'Albert Sans',sans-serif" font-size="34" font-weight="600" fill="#8FAE7D" letter-spacing="1">ArachnoTechCode · Soluções em Software</text>
+  <text x="76" y="345" font-family="'Albert Sans',sans-serif" font-size="82" font-weight="900" fill="#EEF7E6" letter-spacing="-1.5">Sistemas que seguem</text>
+  <text x="76" y="435" font-family="'Albert Sans',sans-serif" font-size="82" font-weight="900" letter-spacing="-1.5"><tspan fill="#EEF7E6">o </tspan><tspan fill="#A8FB75">seu fluxo</tspan></text>
+  <text x="80" y="520" font-family="'Albert Sans',sans-serif" font-size="30" font-weight="500" fill="#8FAE7D">Software sob medida · Integrações · Automação · Itajaí/SC</text>
+</svg>

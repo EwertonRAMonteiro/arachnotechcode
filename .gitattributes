@@ -1,0 +1,11 @@
+# Normaliza quebras de linha: o repositório guarda LF.
+# Evita que arquivos gerados no Windows (CRLF) quebrem no container Linux.
+* text=auto eol=lf
+
+# binários — não tocar
+*.png binary
+*.webp binary
+*.jpg binary
+*.ico binary
+*.woff binary
+*.woff2 binary
