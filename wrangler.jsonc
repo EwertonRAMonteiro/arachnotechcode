@@ -1,0 +1,11 @@
+{
+  // Worker de assets estáticos: serve a pasta dist/ gerada pelo `npm run build`.
+  // Não há código de Worker (sem "main") — é só entrega de arquivos.
+  "name": "arachnotechcode",
+  "compatibility_date": "2026-08-01",
+  "assets": {
+    "directory": "./dist",
+    // qualquer rota desconhecida cai no index.html (site de página única)
+    "not_found_handling": "single-page-application"
+  }
+}
