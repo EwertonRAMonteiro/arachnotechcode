@@ -1,6 +1,6 @@
 # ArachnoTechCode — Site institucional
 
-Site estático (Vite + React + TypeScript + Tailwind + Motion) para
+Site estático (Vite + React + TypeScript + Tailwind v4 + GSAP + Lenis + three.js) para
 **ArachnoTechCode Soluções em Software** — Itajaí/SC.
 
 Produção: **https://arachnotechcode.tech**
@@ -33,19 +33,20 @@ Todos os textos ficam em `src/content/` — dá pra editar sem tocar em componen
 | `cases.ts` | Os 3 cases e suas etapas/legendas |
 | `products.ts` | Produtos (Oxcidria, Aggios) e o bloco "Quem faz acontecer" |
 
-- **Cores da marca:** `tailwind.config.ts` e `src/index.css` (variáveis `--bg`, `--surface`, `--accent`...).
-- **Logo/aranha:** `src/components/SpiderLogo.tsx` (SVG inline). Favicon em `public/favicon.svg`.
+- **Cores da marca:** `src/index.css` (variáveis `--abismo`, `--musgo`, `--lima`, `--nevoa`...).
+- **Logo/aranha:** `src/components/Marca.tsx` (SVG inline) e `src/assets/spiderPaths.ts` (geometria usada também na aranha 3D). Favicon em `public/favicon.svg`.
 
 ## Estrutura
 
 ```
 src/
 ├── content/      textos editáveis
-├── components/   Header, Footer, SpiderLogo, FlowDiagram, Reveal, WhatsAppButton...
-├── sections/     Hero, Problem, Method, Solutions, Cases, Products, CTA
-├── lib/motion.ts presets de animação (spring, stagger, viewport)
-├── App.tsx       composição das seções
-└── index.css     tema + tokens
+├── components/   Nav, Botao (magnético), Cursor, Marca (aranha/logo), WhatsFlutuante...
+├── sections/     Hero, Problema, Metodo, Solucoes, Cases, Produtos, Equipe, Contato, Rodape
+├── three/        Teia.ts (teia + aranha em WebGL) e shaders.ts (GLSL dos fios)
+├── lib/          motion.ts (GSAP, ScrollTrigger, Lenis, estado da cena) · rico.tsx (texto palavra a palavra)
+├── App.tsx       composição das seções (o three.js só carrega se houver WebGL)
+└── index.css     tema + estilos de todas as seções
 public/           favicon.svg · aranha.png · og-image.png/.svg · robots.txt · sitemap.xml
 ```
 
@@ -59,7 +60,7 @@ Em `src/content/site.ts`, confirme antes de publicar:
 ## Acessibilidade e performance
 
 - HTML semântico, foco visível, `prefers-reduced-motion` respeitado (animações somem).
-- Fontes com `display=swap`; SVG inline em vez de imagens pesadas.
+- Fontes self-hosted (`@fontsource-variable`: Archivo e JetBrains Mono); three.js num chunk separado, carregado sob demanda.
 - Sem backend, sem coleta de dados, sem formulário — contato é link direto.
 
 ## Deploy (SSL válido automático)

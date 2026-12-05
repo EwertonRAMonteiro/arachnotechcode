@@ -1,114 +1,81 @@
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+// Cases: cada case é um fio que desce. À esquerda, o nome do case fica preso; à direita, o fio se estica
+// com a rolagem e cada etapa acende quando o fio chega nela: o sistema crescendo na ordem em que a
+// operação precisou.
+
 import { useRef } from "react";
-import { casesContent } from "@/content/cases";
-import { SectionHeader } from "@/components/SectionHeader";
-import { spring, viewportOnce } from "@/lib/motion";
+import { useGSAP } from "@gsap/react";
+import { gsap, ScrollTrigger } from "@/lib/motion";
+import { casesContent as c } from "@/content/cases";
+import { Palavras } from "@/lib/rico";
 
-/** Linha do tempo cujo preenchimento acompanha o scroll (scrub). */
-function CaseTimeline({ steps }: { steps: readonly string[] }) {
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 0.85", "end 0.45"],
-  });
-  const p = useSpring(scrollYProgress, { stiffness: 120, damping: 28, restDelta: 0.001 });
-  const width = useTransform(p, [0, 1], ["0%", "100%"]);
-  const height = useTransform(p, [0, 1], ["0%", "100%"]);
+export default function Cases() {
+  const ref = useRef<HTMLElement>(null);
 
-  return (
-    <div ref={ref} className="relative">
-      {/* trilho base */}
-      <div
-        aria-hidden
-        className="absolute left-[13px] top-3 h-[calc(100%-1.5rem)] w-px bg-line md:left-0 md:top-[13px] md:h-px md:w-full"
-      />
-      {/* trilho preenchido conforme o scroll */}
-      {!reduce && (
-        <motion.div
-          aria-hidden
-          className="absolute left-[13px] top-3 w-px bg-gradient-to-b from-accent to-accent/40 shadow-glow-sm md:left-0 md:top-[13px] md:h-px md:bg-gradient-to-r"
-          style={{ height, width: undefined }}
-        >
-          <span className="hidden" />
-        </motion.div>
-      )}
-      {!reduce && (
-        <motion.div
-          aria-hidden
-          className="absolute left-0 top-[13px] hidden h-px bg-gradient-to-r from-accent to-accent/40 shadow-glow-sm md:block"
-          style={{ width }}
-        />
-      )}
-
-      <ol className="relative flex flex-col gap-0 md:flex-row md:items-start">
-        {steps.map((label, i) => (
-          <li key={label} className="relative flex items-start gap-4 pb-7 last:pb-0 md:flex-1 md:flex-col md:gap-3 md:pb-0 md:pr-4">
-            <motion.span
-              className="relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-accent/60 bg-bg font-mono text-[11px] font-bold text-accent"
-              initial={reduce ? false : { scale: 0.4, opacity: 0 }}
-              whileInView={reduce ? undefined : { scale: 1, opacity: 1 }}
-              viewport={viewportOnce}
-              transition={{ ...spring, delay: i * 0.12 }}
-            >
-              {i + 1}
-            </motion.span>
-            <motion.span
-              className="text-sm font-semibold text-text md:pt-1"
-              initial={reduce ? false : { opacity: 0, y: 8 }}
-              whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
-              viewport={viewportOnce}
-              transition={{ ...spring, delay: i * 0.12 + 0.06 }}
-            >
-              {label}
-            </motion.span>
-          </li>
-        ))}
-      </ol>
-    </div>
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".ca-titulo .wi", {
+          yPercent: 115,
+          rotate: 5,
+          stagger: 0.05,
+          ease: "power3.out",
+          scrollTrigger: { trigger: ".ca-cabeca", start: "top 85%", end: "top 35%", scrub: 0.6 },
+        });
+      });
+      gsap.utils.toArray<HTMLElement>(".ca-case").forEach((bloco) => {
+        const fio = bloco.querySelector(".ca-fio-aceso");
+        const etapas = bloco.querySelectorAll<HTMLElement>(".ca-etapa");
+        gsap.fromTo(
+          fio,
+          { scaleY: 0 },
+          { scaleY: 1, ease: "none", scrollTrigger: { trigger: bloco.querySelector(".ca-etapas"), start: "top 60%", end: "bottom 60%", scrub: 0.4 } },
+        );
+        etapas.forEach((et) => {
+          ScrollTrigger.create({
+            trigger: et,
+            start: "top 60%",
+            onEnter: () => et.classList.add("acesa"),
+            onLeaveBack: () => et.classList.remove("acesa"),
+          });
+        });
+      });
+    },
+    { scope: ref },
   );
-}
-
-export function Cases() {
-  const reduce = useReducedMotion();
 
   return (
-    <section id="cases" className="relative border-t border-line py-24 sm:py-28">
-      <div className="container-x">
-        <SectionHeader
-          eyebrow={casesContent.eyebrow}
-          title={casesContent.title}
-          subtitle={casesContent.subtitle}
-        />
-
-        <div className="mt-14 flex flex-col gap-5">
-          {casesContent.cases.map((c, i) => (
-            <motion.article
-              key={c.tag}
-              // cards entram deslizando de lados alternados
-              initial={reduce ? false : { opacity: 0, x: i % 2 === 0 ? -40 : 40 }}
-              whileInView={reduce ? undefined : { opacity: 1, x: 0 }}
-              viewport={viewportOnce}
-              transition={{ ...spring, delay: 0.04 }}
-              className="group relative overflow-hidden rounded-card border border-line bg-surface/50 p-6 transition-[border-color,box-shadow] duration-300 hover:border-accent/50 hover:shadow-glow-sm sm:p-8"
-            >
-              <span
-                aria-hidden
-                className="pointer-events-none absolute -left-24 top-0 h-full w-24 -skew-x-12 bg-accent/10 opacity-0 blur-xl transition-all duration-700 group-hover:left-full group-hover:opacity-100"
-              />
-              <span className="relative inline-flex items-center gap-2 rounded-full border border-line bg-surface-2/60 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-accent-dim">
-                {c.tag}
-              </span>
-              <div className="relative mt-7">
-                <CaseTimeline steps={c.steps} />
-              </div>
-              <p className="relative mt-6 border-t border-line pt-5 text-sm italic text-muted sm:text-base">
-                {c.caption}
-              </p>
-            </motion.article>
-          ))}
-        </div>
-      </div>
+    <section id="cases" ref={ref} className="cases" aria-labelledby="ca-titulo">
+      <header className="ca-cabeca">
+        <p className="olho">{c.eyebrow}</p>
+        <h2 id="ca-titulo" className="ca-titulo display">
+          <Palavras texto={c.title.replace("junto com a operação", "**junto com a operação**")} mascara />
+        </h2>
+        <p className="ca-sub">{c.subtitle}</p>
+      </header>
+      {c.cases.map((cs, i) => (
+        <article key={cs.tag} className="ca-case">
+          <div className="ca-lado">
+            <p className="ca-indice">
+              Case <b>0{i + 1}</b> / 0{c.cases.length}
+            </p>
+            <h3 className="ca-nome">{cs.tag}</h3>
+            <p className="ca-legenda">{cs.caption}</p>
+          </div>
+          <ol className="ca-etapas">
+            <span className="ca-fio" aria-hidden="true">
+              <span className="ca-fio-aceso" />
+            </span>
+            {cs.steps.map((et, k) => (
+              <li key={et} className="ca-etapa">
+                <span className="ca-no" aria-hidden="true" />
+                <span className="ca-etapa-num">{String(k + 1).padStart(2, "0")}</span>
+                <span className="ca-etapa-texto">{et}</span>
+              </li>
+            ))}
+          </ol>
+        </article>
+      ))}
     </section>
   );
 }

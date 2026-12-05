@@ -31,7 +31,7 @@ git push
 | Build output directory | `dist` |
 | Root directory | *(deixe vazio — a raiz do repo já é o site)* |
 
-O arquivo `.node-version` fixa o Node 20 no build.
+O arquivo `.node-version` fixa o Node 22 no build (o Vite 8 pede 20.19+ ou 22.12+).
 
 5. **Save and Deploy** → o primeiro build leva ~1–2 min.
    Ao final você recebe uma URL `*.pages.dev` para conferir.
@@ -94,8 +94,8 @@ Os arquivos `Dockerfile`, `nginx.conf` e `nginx-security.conf` estão prontos e 
 
 | Arquivo | Papel |
 |---|---|
-| `.node-version` | Fixa Node 20 no build da Cloudflare |
-| `Dockerfile` | Build (Node 20) + runtime (Nginx alpine) — só para o caminho VPS |
+| `.node-version` | Fixa Node 22 no build da Cloudflare |
+| `Dockerfile` | Build (Node 22) + runtime (Nginx alpine) — só para o caminho VPS |
 | `nginx.conf` / `nginx-security.conf` | Gzip, cache, fallback SPA e headers de segurança — só para o VPS |
 | `dist/` | Saída do build (não versionada) |
 | `design/` | Fontes editáveis (`og-image.svg`) — não vai para o ar |

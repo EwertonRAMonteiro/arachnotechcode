@@ -1,4 +1,6 @@
-const paths: Record<string, JSX.Element> = {
+import type { ReactNode } from "react";
+
+const paths: Record<string, ReactNode> = {
   system: (
     <>
       <rect x="4" y="5" width="16" height="12" rx="2" />
